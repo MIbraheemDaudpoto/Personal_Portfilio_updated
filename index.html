@@ -24,14 +24,14 @@
   --radius:20px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:radial-gradient(1100px 640px at 88% 112%,rgba(13,71,230,.38),transparent 60%),radial-gradient(950px 560px at 6% -12%,rgba(24,52,180,.45),transparent 60%),var(--bg);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 ::selection{background:rgba(31,123,255,.45)}
-#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+#stars{position:fixed;inset:0;width:100%;max-width:100vw;height:100%;z-index:0;pointer-events:none}
 .glow{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none}
-.glow.a{width:640px;height:640px;left:-180px;top:-220px;background:rgba(24,52,180,.55)}
-.glow.b{width:760px;height:760px;right:-260px;bottom:-360px;background:rgba(14,64,220,.5)}
+.glow.a{width:700px;height:700px;left:-240px;top:-280px;background:rgba(28,60,210,.55)}
+.glow.b{width:820px;height:820px;right:-240px;bottom:-420px;background:rgba(10,80,255,.55)}
 .glow.c{width:420px;height:420px;left:38%;top:52%;background:rgba(10,32,110,.4)}
 
 /* menu bar */
@@ -56,7 +56,7 @@ main{position:relative;z-index:2}
 
 /* hero */
 .hero{min-height:100svh;display:flex;align-items:center;padding:110px 0 130px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:56px;align-items:center;width:100%}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:72px;align-items:center;width:100%}
 .pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);background:rgba(8,14,38,.7);border-radius:999px;
   padding:8px 16px;font-size:11px;letter-spacing:.22em;font-weight:600;color:var(--ink2)}
 .pill .spark{color:var(--blue2)}
@@ -81,9 +81,10 @@ h1.name{font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:c
 @keyframes bob{50%{transform:translateY(5px)}}
 
 /* rotating expertise card */
-.xcard{position:relative;background:var(--glass2);border:1px solid var(--border);border-radius:22px;padding:24px 24px 20px;
+.xcard{position:relative;background:rgba(6,11,30,.92);border:1px solid var(--border);border-radius:22px;padding:24px 24px 20px;
   backdrop-filter:blur(16px);box-shadow:0 34px 80px rgba(0,0,0,.55);transition:opacity .45s,transform .45s}
-.xcard::before{content:"";position:absolute;inset:10px -12px -10px 14px;border:1px solid var(--border2);border-radius:22px;z-index:-1;background:rgba(8,13,36,.5)}
+.xcard::before{content:"";position:absolute;top:18px;bottom:18px;right:-13px;width:28px;border:1px solid var(--border2);border-radius:0 18px 18px 0;z-index:-1;background:rgba(8,13,36,.75)}
+.xcard::after{content:"";position:absolute;top:38px;bottom:38px;right:-24px;width:28px;border:1px solid var(--border2);border-radius:0 18px 18px 0;z-index:-2;background:rgba(8,13,36,.45)}
 .xcard.swap{opacity:0;transform:translateY(10px) rotate(.6deg)}
 .xcard .kicker{font-size:10px;letter-spacing:.3em;color:var(--muted);font-weight:600}
 .xcard .head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -191,14 +192,14 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
   display:flex;align-items:flex-end;gap:8px;padding:10px 14px;border-radius:24px;background:rgba(8,13,38,.72);
   border:1px solid var(--border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 24px 60px rgba(0,0,0,.6);
   max-width:calc(100vw - 20px)}
-.dock a{position:relative;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none;
+.dock .di{position:relative;width:min(50px,calc((100vw - 84px)/11));height:min(50px,calc((100vw - 84px)/11));border:0;cursor:pointer;font-family:inherit;transform-origin:50% 100%;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none;
   transition:transform .18s,width .18s,height .18s;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.4)}
-.dock a svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.dock a .gh{fill:currentColor;stroke:none}
-.dock a::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(4px);
+.dock .di svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dock .di .gh{fill:currentColor;stroke:none}
+.dock .di::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(4px);
   background:rgba(10,16,44,.92);border:1px solid var(--border);color:var(--ink);font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:8px;
   white-space:nowrap;opacity:0;pointer-events:none;transition:.18s}
-.dock a:hover::after{opacity:1;transform:translateX(-50%)}
+.dock .di:hover::after{opacity:1;transform:translateX(-50%)}
 .dock .sep{width:1px;height:44px;background:var(--border);margin:0 4px;flex:none}
 .d-home{background:linear-gradient(160deg,#35c4ff,#0b6bff)}
 .d-about{background:linear-gradient(160deg,#7b8cff,#3b4bdb)}
@@ -208,6 +209,109 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
 .d-term{background:linear-gradient(160deg,#3a4768,#141c38)}
 .d-mail{background:linear-gradient(160deg,#a06bff,#5b2ee0)}
 .d-gh{background:linear-gradient(160deg,#46506e,#161d33)}
+
+
+/* menu bar menus + status icons */
+.menubar .apple svg{width:15px;height:15px;fill:#fff;display:block}
+.menus{display:flex;gap:19px;align-items:center}
+.menu{position:relative}
+.menu>button{background:none;border:0;color:var(--ink2);font:inherit;font-size:13px;cursor:pointer;padding:4px 1px}
+.menu>button:hover,.menu.open>button{color:#fff}
+.menu .appname{color:#fff;font-weight:700}
+.drop{position:absolute;top:calc(100% + 8px);left:-8px;min-width:224px;display:none;padding:6px;border-radius:12px;
+  background:rgba(10,16,44,.94);border:1px solid var(--border);backdrop-filter:blur(20px);box-shadow:0 24px 60px rgba(0,0,0,.6);z-index:80}
+.menu.open .drop{display:block}
+.drop button{display:flex;width:100%;justify-content:space-between;gap:24px;background:none;border:0;color:var(--ink);
+  font:inherit;font-size:13px;text-align:left;padding:8px 11px;border-radius:8px;cursor:pointer}
+.drop button:hover{background:var(--blue);color:#fff}
+.drop button .sc{color:var(--muted);font-size:12px}
+.drop button:hover .sc{color:#dbe9ff}
+.drop hr{border:0;border-top:1px solid var(--border2);margin:5px 4px}
+.menubar .right svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.menubar .right .fill{fill:currentColor;stroke:none}
+.menubar .right button{background:none;border:0;color:var(--ink2);cursor:pointer;padding:3px;display:grid;place-items:center}
+.menubar .right button:hover{color:#fff}
+.menubar .batt{display:flex;align-items:center;gap:6px}
+.menubar .batt svg{width:25px;height:14px}
+.rail svg.st{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* dock extras */
+.d-in{background:linear-gradient(160deg,#2b8fe0,#0a5cad)}
+.d-x{background:linear-gradient(160deg,#3d465e,#10182e)}
+.d-g{background:linear-gradient(160deg,#35c4ff,#0b6bff)}
+.dock .di .glyph{font-size:23px;font-weight:800;line-height:1}
+.dock .di .in-glyph{font-size:19px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.dock .di .run{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;
+  background:rgba(255,255,255,.85);opacity:0;transition:.2s}
+.dock .di.running .run{opacity:1}
+
+/* terminal window */
+.term{position:fixed;z-index:70;padding:0;left:50%;top:62px;transform:translateX(-50%);width:min(1080px,94vw);
+  height:min(76dvh,780px);display:none;flex-direction:column;border-radius:14px;overflow:hidden;
+  background:rgba(5,10,28,.9);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid rgba(120,160,255,.3);box-shadow:0 44px 110px rgba(0,0,0,.7)}
+.term.open{display:flex;animation:termIn .26s ease}
+@keyframes termIn{from{opacity:0;transform:translateX(-50%) translateY(14px) scale(.985)}}
+.term.moved{transform:none;animation:none}
+.term.max{left:10px!important;top:48px!important;width:calc(100vw - 20px);height:calc(100dvh - 142px);transform:none;animation:none}
+.term-bar{flex:none;height:44px;display:flex;align-items:center;position:relative;padding:0 16px;cursor:grab;
+  background:rgba(18,27,64,.72);border-bottom:1px solid var(--border2);user-select:none;touch-action:none}
+.term-bar:active{cursor:grabbing}
+.term-lights{display:flex;gap:8px;z-index:2}
+.term-lights button{width:13px;height:13px;border-radius:50%;border:0;cursor:pointer;padding:0;position:relative;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25)}
+.term-lights .c{background:#ff5f57}.term-lights .m{background:#febc2e}.term-lights .x{background:#28c840}
+.term-lights button span{position:absolute;inset:0;display:grid;place-items:center;font-size:9px;line-height:1;
+  color:rgba(0,0,0,.55);opacity:0;font-weight:700}
+.term-lights:hover button span{opacity:1}
+.term-title{position:absolute;left:0;right:0;text-align:center;font-size:13.5px;font-weight:600;color:var(--ink2);
+  pointer-events:none;font-family:"JetBrains Mono",monospace}
+.term-title b{color:var(--blue2);font-weight:500}
+.term-body{flex:1;display:flex;flex-direction:column;min-height:0;padding:18px 22px 20px;position:relative;
+  font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;line-height:1.75}
+.term-body::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+.term-inputrow{flex:none;display:flex;align-items:center;gap:10px;border:1px solid rgba(120,160,255,.4);
+  border-radius:7px;background:rgba(0,0,0,.4);padding:9px 14px;margin-bottom:16px;position:relative;z-index:1}
+.term-inputrow:focus-within{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(56,182,255,.18)}
+.term-inputrow .prompt{color:var(--green);white-space:nowrap;font-size:13px}
+#term-input{flex:1;min-width:0;background:none;border:0;margin:0;padding:0;outline:none;color:#fff;font:inherit;font-size:14px;caret-color:var(--blue2)}
+#term-input::placeholder{color:var(--faint)}
+.term-out{flex:1;overflow-y:auto;min-height:0;position:relative;z-index:1;padding-right:6px;scrollbar-width:thin}
+.tline{white-space:pre-wrap;word-break:break-word;color:var(--ink2)}
+.tline.cmd{color:#fff;margin-top:14px}
+.tline.cmd .prompt{color:var(--green)}
+.tline .hl{color:var(--blue2)}
+.tline .gr{color:var(--green)}
+.tline .yl{color:#ffc24b}
+.tline .dim{color:var(--muted)}
+.tline a{color:var(--blue2);text-decoration:underline;text-underline-offset:3px}
+.tline a:hover{color:#fff}
+
+/* assistant button + toast */
+.fab{position:fixed;right:22px;bottom:max(22px,env(safe-area-inset-bottom,0px));z-index:60;width:54px;height:54px;
+  border-radius:50%;border:1px solid rgba(140,190,255,.55);cursor:pointer;color:#fff;display:grid;place-items:center;
+  background:linear-gradient(160deg,#2ea8ff,#0b5cff);box-shadow:0 16px 40px rgba(11,92,255,.5);transition:.2s}
+.fab:hover{transform:translateY(-3px)}
+.fab svg{width:24px;height:24px;fill:currentColor}
+.toast{position:fixed;top:50px;right:16px;z-index:90;width:min(340px,calc(100vw - 32px));padding:16px 18px;border-radius:16px;
+  background:rgba(12,19,50,.94);border:1px solid var(--border);backdrop-filter:blur(20px);
+  box-shadow:0 28px 70px rgba(0,0,0,.6);opacity:0;transform:translateY(-10px);pointer-events:none;transition:.25s}
+.toast.show{opacity:1;transform:none;pointer-events:auto}
+.toast b{display:block;font-size:14px;margin-bottom:4px}
+.toast p{color:var(--ink2);font-size:13px;line-height:1.55}
+.toast button{margin-top:12px;background:linear-gradient(135deg,#1f8bff,#0b5cff);color:#fff;border:0;cursor:pointer;
+  font:inherit;font-size:13px;font-weight:600;padding:8px 16px;border-radius:9px}
+@media(max-width:900px){.menus .menu:not(:first-child){display:none}}
+@media(max-width:720px){
+  .menubar .right .hide-m{display:none}
+  .term{top:50px;width:calc(100vw - 16px);height:calc(100dvh - 168px)}
+  .term-body{padding:14px 15px 16px;font-size:13px}
+  .term-inputrow .prompt{display:none}
+  .fab{display:none}
+  .xcard::before,.xcard::after{display:none}
+  .dock .di .glyph{font-size:16px}.dock .di .in-glyph{font-size:13px}
+}
 
 @media(max-width:1020px){
   .hero-grid{grid-template-columns:1fr;gap:44px}
@@ -228,9 +332,9 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
   .facts{grid-template-columns:1fr}
   section{padding-top:70px}
   .dock{gap:5px;padding:8px 10px;border-radius:20px}
-  .dock a{width:42px;height:42px;border-radius:12px}
-  .dock a svg{width:20px;height:20px}
-  .dock .sep{display:none}
+  .dock .di{border-radius:24%}
+  .dock .di svg{width:52%;height:52%}
+  .dock .sep{height:26px;margin:0 1px}
   .xgrid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
@@ -245,24 +349,71 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
 <div class="glow a"></div><div class="glow b"></div><div class="glow c"></div>
 
 <header class="menubar">
-  <span class="apple" aria-hidden="true"></span>
-  <span class="appname">Ibraheem&rsquo;s Portfolio</span>
-  <nav>
-    <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
-    <a href="#experience">Experience</a><a href="#contact">Contact</a>
-  </nav>
+  <span class="apple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.7 12.7c0-2.4 2-3.5 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1.9-4 2.4-1.7 2.9-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.1.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7 0 0-2.3-.9-2.3-4zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.9-1 3 1 .1 2.1-.5 2.8-1.4z"/></svg></span>
+  <div class="menus">
+    <div class="menu"><button class="appname" id="appname" type="button">Ibraheem&rsquo;s Portfolio</button>
+      <div class="drop">
+        <button type="button" data-act="about">About This Portfolio</button>
+        <button type="button" data-act="terminal">Open Terminal <span class="sc">&#8984;T</span></button>
+        <hr>
+        <button type="button" data-act="github">GitHub Profile</button>
+      </div>
+    </div>
+    <div class="menu"><button type="button">File</button>
+      <div class="drop">
+        <button type="button" data-act="projects">View Projects</button>
+        <button type="button" data-act="contact">Get in Touch</button>
+        <hr>
+        <button type="button" data-act="copy-email">Copy Email Address</button>
+      </div>
+    </div>
+    <div class="menu"><button type="button">Edit</button>
+      <div class="drop">
+        <button type="button" data-act="copy-email">Copy Email Address</button>
+        <button type="button" data-act="clear-terminal">Clear Terminal</button>
+      </div>
+    </div>
+    <div class="menu"><button type="button">View</button>
+      <div class="drop">
+        <button type="button" data-act="home">Home</button>
+        <button type="button" data-act="about">About</button>
+        <button type="button" data-act="projects">Projects</button>
+        <button type="button" data-act="skills">Skills</button>
+        <button type="button" data-act="experience">Experience</button>
+        <button type="button" data-act="contact">Contact</button>
+      </div>
+    </div>
+    <div class="menu"><button type="button">Window</button>
+      <div class="drop">
+        <button type="button" data-act="terminal">Terminal</button>
+        <button type="button" data-act="close-terminal">Close Terminal <span class="sc">&#8984;W</span></button>
+      </div>
+    </div>
+    <div class="menu"><button type="button">Help</button>
+      <div class="drop">
+        <button type="button" data-act="terminal-help">Terminal Help</button>
+        <button type="button" data-act="email">Email Ibraheem</button>
+      </div>
+    </div>
+  </div>
   <div class="right">
-    <span class="batt">100%</span>
-    <span class="kbd">Hyderabad, PK</span>
+    <span class="hide-m" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+    <span class="batt hide-m">100%<svg viewBox="0 0 27 14" aria-hidden="true"><rect x="1" y="2" width="21" height="10" rx="3"/><rect class="fill" x="3" y="4" width="17" height="6" rx="1.5"/><path d="M25 5v4"/></svg></span>
+    <span class="hide-m" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 9a15 15 0 0 1 19 0M5.5 12.5a10.5 10.5 0 0 1 13 0M8.6 16a6 6 0 0 1 6.8 0"/><circle class="fill" cx="12" cy="19.2" r="1.4"/></svg></span>
+    <button type="button" id="menu-search" aria-label="Open Terminal"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg></button>
+    <span class="hide-m" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="4.6" rx="2.3"/><circle class="fill" cx="16.5" cy="8.8" r="1.5"/><rect x="3" y="13" width="18" height="4.6" rx="2.3"/><circle class="fill" cx="7.5" cy="15.3" r="1.5"/></svg></span>
     <span id="clock"></span>
   </div>
 </header>
 
 <aside class="rail" aria-label="Social links">
-  <a href="https://github.com/MIbraheemDaudpoto" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
-  <a href="https://www.ilm-prep.me/" target="_blank" rel="noopener" aria-label="IlmPrep"><svg viewBox="0 0 24 24"><path d="M12 3 1 8l11 5 9-4.09V15h2V8L12 3zM5 11.5V16c0 1.66 3.13 3 7 3s7-1.34 7-3v-4.5l-7 3.18-7-3.18z"/></svg></a>
-  <a href="https://sarkariprep.tech" target="_blank" rel="noopener" aria-label="SarkariPrep"><svg viewBox="0 0 24 24"><path d="M20 6h-4V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10-2h4v2h-4V4z"/></svg></a>
-  <a href="mailto:ibraheemdaudpoto@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+  <a href="https://github.com/MIbraheemDaudpoto" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+  <a href="https://www.youtube.com/@IbraheemDigital" target="_blank" rel="noopener" aria-label="YouTube — Ibraheem Digital" title="YouTube"><svg class="st" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.3v5.4l4.8-2.7z" fill="currentColor" stroke="none"/></svg></a>
+  <a href="https://www.instagram.com/unspoken.heart57" target="_blank" rel="noopener" aria-label="Instagram — Unspoken Heart" title="Instagram"><svg class="st" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+  <a href="https://www.ilm-prep.me/" target="_blank" rel="noopener" aria-label="IlmPrep" title="IlmPrep"><svg viewBox="0 0 24 24"><path d="M12 3 1 8l11 5 9-4.09V15h2V8L12 3zM5 11.5V16c0 1.66 3.13 3 7 3s7-1.34 7-3v-4.5l-7 3.18-7-3.18z"/></svg></a>
+  <a href="https://sarkariprep.tech" target="_blank" rel="noopener" aria-label="SarkariPrep" title="SarkariPrep"><svg viewBox="0 0 24 24"><path d="M20 6h-4V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-10-2h4v2h-4V4z"/></svg></a>
+  <a href="https://mibraheem.netlify.app/" target="_blank" rel="noopener" aria-label="Portfolio website" title="mibraheem.netlify.app"><svg class="st" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></a>
+  <a href="mailto:ibraheemdaudpoto@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
 </aside>
 
 <main>
@@ -496,16 +647,49 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
     <a href="mailto:ibraheemdaudpoto@gmail.com">ibraheemdaudpoto@gmail.com</a></div>
 </footer>
 
+<section class="term" id="terminal" role="dialog" aria-label="Terminal" aria-hidden="true">
+  <div class="term-bar" id="term-bar">
+    <div class="term-lights">
+      <button type="button" class="c" id="term-close" aria-label="Close terminal"><span>&times;</span></button>
+      <button type="button" class="m" id="term-min" aria-label="Minimize terminal"><span>&ndash;</span></button>
+      <button type="button" class="x" id="term-max" aria-label="Maximize terminal"><span>+</span></button>
+    </div>
+    <div class="term-title"><b>&gt;_</b> Terminal</div>
+  </div>
+  <div class="term-body" id="term-body">
+    <form class="term-inputrow" id="term-form" autocomplete="off">
+      <span class="prompt">ibraheem@portfolio:~$</span>
+      <input id="term-input" type="text" placeholder="Type a command — try &quot;help&quot;" aria-label="Terminal command input"
+        autocapitalize="off" autocorrect="off" spellcheck="false" />
+    </form>
+    <div class="term-out" id="term-out" aria-live="polite"></div>
+  </div>
+</section>
+
+<button class="fab" id="fab" type="button" aria-label="Open terminal assistant" title="Terminal">
+  <svg viewBox="0 0 24 24"><path d="M12 2l1.7 5.6L19 9l-5.3 1.4L12 16l-1.7-5.6L5 9l5.3-1.4zM19 14l.9 2.9L22.5 18l-2.6 1.1L19 22l-.9-2.9L15.5 18l2.6-1.1zM5 15l.7 2.2L7.8 18l-2.1.8L5 21l-.7-2.2L2.2 18l2.1-.8z"/></svg>
+</button>
+
+<div class="toast" id="toast" role="status">
+  <b id="toast-title"></b>
+  <p id="toast-msg"></p>
+  <button type="button" id="toast-btn" hidden></button>
+</div>
+
 <nav class="dock" id="dock" aria-label="Dock">
-  <a class="d-home" href="#home" data-tip="Home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg></a>
-  <a class="d-about" href="#about" data-tip="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></a>
-  <a class="d-proj" href="#projects" data-tip="Projects"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>
-  <a class="d-exp" href="#experience" data-tip="Experience"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></a>
-  <a class="d-skill" href="#skills" data-tip="Skills"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></a>
-  <a class="d-mail" href="#contact" data-tip="Contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+  <a class="di d-home" href="#home" data-tip="Home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/></svg><span class="run"></span></a>
+  <a class="di d-about" href="#about" data-tip="About" aria-label="About"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg><span class="run"></span></a>
+  <a class="di d-proj" href="#projects" data-tip="Projects" aria-label="Projects"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="run"></span></a>
+  <a class="di d-exp" href="#experience" data-tip="Experience" aria-label="Experience"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span class="run"></span></a>
+  <a class="di d-skill" href="#skills" data-tip="Skills" aria-label="Skills"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg><span class="run"></span></a>
+  <button class="di d-term" id="dock-term" type="button" data-tip="Terminal" aria-label="Open Terminal"><svg viewBox="0 0 24 24"><path d="m5 7 5 5-5 5M12.5 19H20"/></svg><span class="run"></span></button>
+  <a class="di d-mail" href="#contact" data-tip="Contact" aria-label="Contact"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="run"></span></a>
   <span class="sep"></span>
-  <a class="d-gh" href="https://github.com/MIbraheemDaudpoto" target="_blank" rel="noopener" data-tip="GitHub">
-    <svg class="gh" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+  <a class="di d-gh" href="https://github.com/MIbraheemDaudpoto" target="_blank" rel="noopener" data-tip="GitHub" aria-label="GitHub">
+    <svg class="gh" viewBox="0 0 24 24"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-2.17c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 1.28.41.36.78 1.06.78 2.14v3.17c0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span class="run"></span></a>
+  <button class="di d-in" type="button" data-tip="LinkedIn" data-social="LinkedIn" aria-label="LinkedIn"><span class="in-glyph">in</span><span class="run"></span></button>
+  <button class="di d-x" type="button" data-tip="X" data-social="X" aria-label="X"><svg viewBox="0 0 24 24" style="stroke-width:2.6"><path d="M4.5 4.5l15 15M19.5 4.5l-15 15"/></svg><span class="run"></span></button>
+  <a class="di d-g" href="mailto:ibraheemdaudpoto@gmail.com" data-tip="Gmail" aria-label="Email via Gmail"><span class="glyph">G</span><span class="run"></span></a>
 </nav>
 
 <script>
@@ -521,7 +705,7 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
     var mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     var h=d.getHours(), ap=h>=12?"PM":"AM"; h=h%12||12;
     var m=("0"+d.getMinutes()).slice(-2);
-    clock.textContent = days[d.getDay()]+" "+mon[d.getMonth()]+" "+d.getDate()+"  "+h+":"+m+" "+ap;
+    clock.textContent = days[d.getDay()]+" "+mon[d.getMonth()]+" "+d.getDate()+" "+h+":"+m+" "+ap;
   }
   tick(); setInterval(tick,20000);
 
@@ -599,7 +783,7 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
   /* constellation background */
   var cv=document.getElementById("stars"), ctx=cv.getContext("2d"), pts=[], W=0, H=0;
   function size(){
-    W=cv.width=window.innerWidth; H=cv.height=window.innerHeight;
+    W=cv.width=document.documentElement.clientWidth; H=cv.height=window.innerHeight;
     var n=Math.min(110,Math.floor(W*H/16000));
     pts=[];
     for(var i=0;i<n;i++) pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28,r:Math.random()*1.5+.5});
@@ -629,7 +813,7 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
   /* dock magnification */
   var dock=document.getElementById("dock");
   if(window.matchMedia("(hover:hover)").matches && !reduced){
-    var icons=Array.prototype.slice.call(dock.querySelectorAll("a"));
+    var icons=Array.prototype.slice.call(dock.querySelectorAll(".di"));
     dock.addEventListener("mousemove",function(e){
       icons.forEach(function(a){
         var r=a.getBoundingClientRect(), c=r.left+r.width/2;
@@ -657,7 +841,307 @@ footer a{color:var(--muted)}footer a:hover{color:#fff}
     var msg=document.getElementById("f-msg").value.trim();
     var subject=encodeURIComponent(topic+(name?" — "+name:""));
     var body=encodeURIComponent(msg+(name?"\n\n— "+name:""));
-    window.location.href="mailto:ibraheemdaudpoto@gmail.com?subject="+subject+"&body="+body;
+    var a=document.createElement("a");
+    a.href="mailto:ibraheemdaudpoto@gmail.com?subject="+subject+"&body="+body;
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  /* ---------- toast ---------- */
+  var toast=document.getElementById("toast"), toastBtn=document.getElementById("toast-btn"), toastTimer=null;
+  function showToast(title,msg,btnLabel,btnFn){
+    document.getElementById("toast-title").textContent=title;
+    document.getElementById("toast-msg").textContent=msg;
+    if(btnLabel){ toastBtn.hidden=false; toastBtn.textContent=btnLabel;
+      toastBtn.onclick=function(){ hideToast(); if(btnFn) btnFn(); };
+    } else { toastBtn.hidden=true; toastBtn.onclick=null; }
+    toast.classList.add("show");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer=setTimeout(hideToast,5200);
+  }
+  function hideToast(){ toast.classList.remove("show"); }
+
+  /* ---------- terminal ---------- */
+  var term=document.getElementById("terminal"), termOut=document.getElementById("term-out"),
+      termInput=document.getElementById("term-input"), termForm=document.getElementById("term-form"),
+      appname=document.getElementById("appname"), dockTerm=document.getElementById("dock-term"),
+      termOpen=false, greeted=false, history=[], histIdx=-1;
+
+  function esc(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function tline(html,cls){
+    var d=document.createElement("div");
+    d.className="tline"+(cls?" "+cls:"");
+    d.innerHTML=html===""?"&nbsp;":html;
+    termOut.appendChild(d);
+    termOut.scrollTop=termOut.scrollHeight;
+    return d;
+  }
+  function print(lines){ lines.forEach(function(l){ tline(l); }); }
+
+  function greet(){
+    print([
+      "\uD83D\uDC4B Hi! I'm <span class='hl'>Muhammad Ibraheem</span> - Full Stack Developer",
+      "\uD83D\uDCA1 Type <span class='yl'>\"help\"</span> to see all available commands",
+      "\uD83D\uDE80 Or try: <span class='gr'>about</span>, <span class='gr'>skills</span>, <span class='gr'>experience</span>, <span class='gr'>projects</span>, <span class='gr'>contact</span>"
+    ]);
+  }
+
+  var COMMANDS={
+    help:function(){ print([
+      "<span class='hl'>Available commands:</span>",
+      "  <span class='gr'>about</span>       Who I am",
+      "  <span class='gr'>skills</span>      My tech stack",
+      "  <span class='gr'>experience</span>  Work, internships &amp; leadership",
+      "  <span class='gr'>projects</span>    Featured projects with live links",
+      "  <span class='gr'>education</span>   BS Information Technology, GCUH",
+      "  <span class='gr'>contact</span>     Email &amp; profiles",
+      "  <span class='gr'>socials</span>     GitHub, YouTube, Instagram",
+      "  <span class='gr'>open</span> &lt;name&gt; Jump to a section: home, about, projects, skills, experience, contact",
+      "  <span class='gr'>clear</span>       Clear the terminal",
+      "  <span class='gr'>exit</span>        Close the terminal",
+      "<span class='dim'>Tip: use \u2191 / \u2193 for history, Tab to autocomplete.</span>"
+    ]);},
+    about:function(){ print([
+      "<span class='hl'>Muhammad Ibraheem</span> — Web Developer | MERN Stack | AI Integration",
+      "Based in Hyderabad, Sindh, Pakistan. BS Information Technology student at",
+      "Government College University Hyderabad (GCUH), and Full-Stack Web Developer",
+      "at COMSTECH Solutions since August 2026.",
+      "I build practical web applications, backend systems, and AI-powered tools —",
+      "and learn by shipping real products: IlmPrep, SarkariPrep, WhatsApp Chat",
+      "Analyzer, and Khata Agent."
+    ]);},
+    skills:function(){ print([
+      "<span class='hl'>Frontend</span>   React · Next.js · TypeScript · JavaScript · Tailwind CSS · HTML/CSS",
+      "<span class='hl'>Backend</span>    Node.js · Express.js · REST APIs · Python · FastAPI",
+      "<span class='hl'>Databases</span>  MongoDB · Supabase · SQLite · MySQL",
+      "<span class='hl'>AI &amp; Tools</span> AI API Integration · Git &amp; GitHub · AWS · Docker · Cloudflare"
+    ]);},
+    experience:function(){ print([
+      "<span class='yl'>Aug 2026 — Present</span>  Full-Stack Web Developer, COMSTECH Solutions (Hyderabad)",
+      "<span class='yl'>Internship</span>          Web Developer Intern, Softgrid Solutions",
+      "<span class='yl'>Leadership</span>          Deputy Head, Technical Committee — IT Society, GCUH",
+      "<span class='yl'>Community</span>           Campus Ambassador, Code with Ahsan"
+    ]);},
+    projects:function(){ print([
+      "<span class='hl'>1. IlmPrep — NSCT Prep</span> <span class='gr'>[LIVE]</span>",
+      "   Free HEC NSCT exam prep: 2,247 original MCQs, timed mocks, study guides.",
+      "   <a href='https://www.ilm-prep.me/' target='_blank' rel='noopener'>https://www.ilm-prep.me/</a>",
+      "<span class='hl'>2. SarkariPrep</span> <span class='gr'>[LIVE]</span>",
+      "   Government jobs + exam prep for Pakistan, daily verified listings.",
+      "   <a href='https://sarkariprep.tech' target='_blank' rel='noopener'>https://sarkariprep.tech</a>",
+      "<span class='hl'>3. WhatsApp Chat Analyzer</span> <span class='gr'>[LIVE]</span>",
+      "   Upload an exported chat (.txt), get clear analytics and statistics.",
+      "   <a href='https://analyzechatswhatsa.netlify.app/' target='_blank' rel='noopener'>https://analyzechatswhatsa.netlify.app/</a>",
+      "   Source: <a href='https://github.com/MIbraheemDaudpoto/WhatsappChatAnalyzerIT_Expo' target='_blank' rel='noopener'>github.com/MIbraheemDaudpoto/WhatsappChatAnalyzerIT_Expo</a>",
+      "<span class='hl'>4. Khata Agent</span> <span class='yl'>[DevFest Pakistan 2026]</span>",
+      "   Voice-assisted AI ledger for kiryana shops — speak in Urdu, it keeps the khata.",
+      "   <a href='https://github.com/MIbraheemDaudpoto' target='_blank' rel='noopener'>github.com/MIbraheemDaudpoto</a>"
+    ]);},
+    education:function(){ print([
+      "<span class='hl'>BS Information Technology</span> (in progress)",
+      "Government College University Hyderabad (GCUH)"
+    ]);},
+    contact:function(){ print([
+      "Email    <a href='mailto:ibraheemdaudpoto@gmail.com'>ibraheemdaudpoto@gmail.com</a>",
+      "GitHub   <a href='https://github.com/MIbraheemDaudpoto' target='_blank' rel='noopener'>github.com/MIbraheemDaudpoto</a>",
+      "Web      <a href='https://mibraheem.netlify.app/' target='_blank' rel='noopener'>mibraheem.netlify.app</a>",
+      "Location Hyderabad, Sindh, Pakistan"
+    ]);},
+    socials:function(){ print([
+      "GitHub    <a href='https://github.com/MIbraheemDaudpoto' target='_blank' rel='noopener'>github.com/MIbraheemDaudpoto</a>",
+      "YouTube   <a href='https://www.youtube.com/@IbraheemDigital' target='_blank' rel='noopener'>youtube.com/@IbraheemDigital</a> — Tech in Simple English",
+      "Instagram <a href='https://www.instagram.com/unspoken.heart57' target='_blank' rel='noopener'>instagram.com/unspoken.heart57</a>"
+    ]);},
+    whoami:function(){ tline("Muhammad Ibraheem — Web Developer (MERN Stack &amp; AI Integration), Hyderabad, Sindh, Pakistan."); },
+    ls:function(){ tline("home/  about/  projects/  skills/  experience/  contact/"); },
+    date:function(){ tline(new Date().toString()); },
+    clear:function(){ termOut.innerHTML=""; greet(); },
+    exit:function(){ closeTerminal(); },
+    hire:function(){ print([
+      "<span class='gr'>Great choice.</span> The fastest way to reach me:",
+      "<a href='mailto:ibraheemdaudpoto@gmail.com'>ibraheemdaudpoto@gmail.com</a>"
+    ]);}
+  };
+  var SECTIONS=["home","about","projects","skills","experience","contact"];
+
+  function runCommand(raw){
+    var input=raw.trim();
+    tline("<span class='prompt'>ibraheem@portfolio:~$</span> "+esc(input),"cmd");
+    if(!input) return;
+    var parts=input.split(/\s+/), cmd=parts[0].toLowerCase(), arg=(parts[1]||"").toLowerCase();
+    if(cmd==="sudo" && arg==="hire-me"){ COMMANDS.hire(); return; }
+    if(cmd==="echo"){ tline(esc(parts.slice(1).join(" "))); return; }
+    if(cmd==="open" || cmd==="cd"){
+      var target=arg.replace(/\/$/,"");
+      if(SECTIONS.indexOf(target)>-1){
+        tline("Opening <span class='hl'>"+target+"</span>…");
+        setTimeout(function(){
+          minimizeTerminal();
+          var el=document.getElementById(target);
+          if(el) el.scrollIntoView({behavior:reduced?"auto":"smooth"});
+        },350);
+      } else {
+        tline("open: no such section: "+esc(arg)+" <span class='dim'>(try: "+SECTIONS.join(", ")+")</span>");
+      }
+      return;
+    }
+    if(COMMANDS[cmd]){ COMMANDS[cmd](); return; }
+    tline("zsh: command not found: "+esc(cmd)+" — type <span class='yl'>\"help\"</span> to see available commands.");
+  }
+
+  termForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var v=termInput.value;
+    if(v.trim()){ history.unshift(v); }
+    histIdx=-1;
+    termInput.value="";
+    runCommand(v);
+  });
+  termInput.addEventListener("keydown",function(e){
+    if(e.key==="ArrowUp"){
+      e.preventDefault();
+      if(histIdx<history.length-1){ histIdx++; termInput.value=history[histIdx]||""; }
+    } else if(e.key==="ArrowDown"){
+      e.preventDefault();
+      if(histIdx>0){ histIdx--; termInput.value=history[histIdx]||""; }
+      else { histIdx=-1; termInput.value=""; }
+    } else if(e.key==="Tab"){
+      e.preventDefault();
+      var v=termInput.value.trim().toLowerCase();
+      if(!v) return;
+      var names=Object.keys(COMMANDS).concat(["open"]);
+      var hits=names.filter(function(n){ return n.indexOf(v)===0; });
+      if(hits.length===1) termInput.value=hits[0]+" ";
+      else if(hits.length>1) tline("<span class='dim'>"+hits.join("   ")+"</span>");
+    }
+  });
+  document.getElementById("term-body").addEventListener("click",function(e){
+    if(e.target.closest("a")) return;
+    if(window.getSelection && window.getSelection().toString()) return;
+    termInput.focus({preventScroll:true});
+  });
+
+  function openTerminal(runHelp,noFocus){
+    term.classList.add("open");
+    term.setAttribute("aria-hidden","false");
+    dockTerm.classList.add("running");
+    appname.textContent="Terminal";
+    termOpen=true;
+    if(!greeted){ greet(); greeted=true; }
+    if(runHelp) runCommand("help");
+    if(!noFocus) setTimeout(function(){ termInput.focus({preventScroll:true}); },60);
+  }
+  function minimizeTerminal(){
+    term.classList.remove("open");
+    term.setAttribute("aria-hidden","true");
+    appname.innerHTML="Ibraheem&rsquo;s Portfolio";
+    termOpen=false;
+  }
+  function closeTerminal(){
+    minimizeTerminal();
+    dockTerm.classList.remove("running");
+    term.classList.remove("max");
+  }
+  dockTerm.addEventListener("click",function(){ termOpen?minimizeTerminal():openTerminal(); });
+  document.getElementById("fab").addEventListener("click",function(){ openTerminal(); });
+  document.getElementById("menu-search").addEventListener("click",function(){ openTerminal(); });
+  document.getElementById("term-close").addEventListener("click",closeTerminal);
+  document.getElementById("term-min").addEventListener("click",minimizeTerminal);
+  document.getElementById("term-max").addEventListener("click",function(){
+    term.classList.toggle("max");
+    termInput.focus({preventScroll:true});
+  });
+
+  /* drag the terminal by its title bar */
+  var bar=document.getElementById("term-bar"), drag=null;
+  bar.addEventListener("pointerdown",function(e){
+    if(e.target.closest("button") || term.classList.contains("max")) return;
+    var r=term.getBoundingClientRect();
+    drag={dx:e.clientX-r.left, dy:e.clientY-r.top, w:r.width};
+    term.classList.add("moved");
+    term.style.left=r.left+"px"; term.style.top=r.top+"px";
+    bar.setPointerCapture(e.pointerId);
+  });
+  bar.addEventListener("pointermove",function(e){
+    if(!drag) return;
+    var x=Math.min(Math.max(e.clientX-drag.dx,-drag.w+140),window.innerWidth-140);
+    var y=Math.min(Math.max(e.clientY-drag.dy,42),window.innerHeight-90);
+    term.style.left=x+"px"; term.style.top=y+"px";
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    bar.addEventListener(ev,function(){ drag=null; });
+  });
+
+  /* ---------- menu bar menus ---------- */
+  var menus=Array.prototype.slice.call(document.querySelectorAll(".menu"));
+  function closeMenus(){ menus.forEach(function(m){ m.classList.remove("open"); }); }
+  menus.forEach(function(m){
+    m.querySelector("button").addEventListener("click",function(e){
+      e.stopPropagation();
+      var was=m.classList.contains("open");
+      closeMenus();
+      if(!was) m.classList.add("open");
+    });
+    m.addEventListener("mouseenter",function(){
+      if(menus.some(function(x){ return x.classList.contains("open"); })){
+        closeMenus(); m.classList.add("open");
+      }
+    });
+  });
+  document.addEventListener("click",closeMenus);
+
+  function goSection(id){
+    var el=document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:reduced?"auto":"smooth"});
+  }
+  function mailTo(){
+    var a=document.createElement("a");
+    a.href="mailto:ibraheemdaudpoto@gmail.com";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  function copyEmail(){
+    var email="ibraheemdaudpoto@gmail.com";
+    function done(){ showToast("Email copied",email+" is on your clipboard."); }
+    function fallback(){ showToast("Email Ibraheem",email,"Send email",function(){
+      mailTo(); }); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done,fallback);
+    } else fallback();
+  }
+  document.querySelectorAll("[data-act]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var act=btn.getAttribute("data-act");
+      closeMenus();
+      if(SECTIONS.indexOf(act)>-1) goSection(act);
+      else if(act==="terminal") openTerminal();
+      else if(act==="terminal-help") openTerminal(true);
+      else if(act==="close-terminal") closeTerminal();
+      else if(act==="clear-terminal"){ openTerminal(); COMMANDS.clear(); }
+      else if(act==="copy-email") copyEmail();
+      else if(act==="github") window.open("https://github.com/MIbraheemDaudpoto","_blank","noopener");
+      else if(act==="email") mailTo();
+    });
+  });
+
+  /* dock social placeholders (no verified profile URL yet) */
+  document.querySelectorAll("[data-social]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var name=btn.getAttribute("data-social");
+      showToast(name,"Ibraheem's "+name+" link isn't added here yet — email is the fastest way to reach him.",
+        "Email me",mailTo);
+    });
+  });
+
+  if(window.innerWidth>=900) openTerminal(false,true);
+
+  /* keyboard: Cmd/Ctrl+T terminal, Esc closes menus/terminal */
+  document.addEventListener("keydown",function(e){
+    if((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="t"){
+      e.preventDefault();
+      termOpen?minimizeTerminal():openTerminal();
+    } else if(e.key==="Escape"){
+      closeMenus(); hideToast();
+      if(termOpen) minimizeTerminal();
+    }
   });
 })();
 </script>
