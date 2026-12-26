@@ -303,3 +303,46 @@ footer .socials{margin-top:0}
 .timeline h3{font-size:clamp(20px,2.2vw,27px);margin-bottom:8px}
 .timeline p{color:var(--mut);max-width:62ch}
 @media(max-width:680px){.timeline li{grid-template-columns:1fr;gap:8px;padding:22px 0}.socials a{flex:1 1 42%;justify-content:center}}
+
+/* === GSAP motion layer v5 (2026-12-26) === */
+/* Initial hidden states are set from JS only, never here, so no-JS still shows everything. */
+.hero{position:relative}
+.hero>*{position:relative;z-index:1}
+.hero>.hero-orb,.hero>.hero-ring{position:absolute;z-index:0;pointer-events:none}
+.hero-orb{width:420px;height:420px;right:-120px;top:-80px;border-radius:50%;
+background:radial-gradient(circle,rgba(201,214,107,.20) 0%,rgba(201,214,107,.06) 45%,transparent 70%);filter:blur(6px)}
+.hero-ring{width:190px;height:190px;right:6%;top:52px;border-radius:50%;
+border:1.5px dashed rgba(201,214,107,.38)}
+@media(max-width:680px){.hero-orb{width:260px;height:260px;right:-90px;top:-50px}.hero-ring{width:110px;height:110px;top:34px;right:4%}}
+/* split-word spans created by JS */
+.w{display:inline-block;transform-origin:0 100%}
+/* marquee */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+padding:16px 0;background:var(--bg2);
+-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-family:Sora,sans-serif;font-weight:700;font-size:clamp(17px,2vw,23px);
+letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;padding-right:.6em;color:var(--ink)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* services hover sweep */
+.rows article{position:relative}
+.rows article::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);
+transform:scaleY(0);transform-origin:top;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.rows article:hover::after{transform:scaleY(1)}
+.rows article .idx{transition:color .25s}
+.rows article:hover .idx{color:var(--acc)}
+/* work card hover */
+.work article{transition:box-shadow .35s ease,border-color .35s ease}
+.work article:hover{border-color:rgba(201,214,107,.45);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.wvis .wout,.wvis .widx{will-change:transform}
+/* cursor glow (desktop fine pointer only, created by JS) */
+.cursor-glow{position:fixed;left:0;top:0;width:340px;height:340px;border-radius:50%;pointer-events:none;z-index:40;
+background:radial-gradient(circle,rgba(201,214,107,.09) 0%,transparent 65%);opacity:0;transform:translate(-50%,-50%)}
+/* when GSAP drives reveals, neutralise the old CSS reveal */
+html.gsap-on .reveal{opacity:1;transform:none;transition:none}
+@media(prefers-reduced-motion:reduce){
+.marquee-track{animation:none}
+.rows article::after{transition:none}
+}
