@@ -77,9 +77,6 @@ header nav a:hover{color:var(--ink)}
 main{max-width:var(--max);margin:0 auto}
 section,footer{padding-left:var(--pad);padding-right:var(--pad)}
 .hero{padding-top:clamp(36px,6vw,84px);padding-bottom:clamp(48px,7vw,96px)}
-.meta{display:flex;flex-wrap:wrap;gap:14px 36px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:18px}
-.avail{margin-left:auto;color:var(--mut);display:flex;align-items:center;gap:8px}
-.avail i{width:8px;height:8px;border-radius:50%;background:var(--acc);display:inline-block}
 .kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:clamp(36px,5vw,64px) 0 18px}
 h1{font-size:clamp(52px,9.2vw,132px);font-weight:800}
 .hero-grid{display:grid;grid-template-columns:1.2fr .8fr 1fr;gap:clamp(28px,4vw,64px);margin-top:clamp(36px,5vw,64px);align-items:start}
@@ -157,7 +154,6 @@ footer h2{font-size:clamp(52px,8.5vw,118px)}
 @media(max-width:680px){
 body{font-size:16.5px}
 header{gap:16px;padding:14px 20px}header nav{display:none}.hire{margin-left:auto;padding:9px 15px;font-size:14px}
-.avail{margin-left:0}
 h1{font-size:clamp(46px,13.5vw,64px)}
 .hero-grid{grid-template-columns:1fr}
 figure{max-width:420px}
@@ -209,8 +205,6 @@ figure img{aspect-ratio:4/4.6;object-position:top;border-radius:18px;filter:sepi
 header nav{display:flex;gap:18px;margin-left:auto}
 header nav a:nth-child(3),header nav a:nth-child(4){display:none}
 .hire{margin-left:0}
-.meta{gap:8px 20px;font-size:11.5px}
-.meta span:nth-child(2){display:none}
 h1{font-size:clamp(42px,12vw,56px)}
 .hero-grid{grid-template-columns:1fr}
 figure{max-width:340px;justify-self:start;order:2}
@@ -230,7 +224,7 @@ header nav{gap:14px;font-size:13.5px}
 }
 h1{font-size:clamp(44px,6vw,84px)}
 .hero{padding-top:24px}
-.kicker{margin:24px 0 10px}
+.kicker{margin:4px 0 10px}
 .hero-grid{margin-top:20px}
 figure{max-width:300px}
 .lede{font-size:20px}
@@ -248,8 +242,7 @@ header{gap:10px;padding:10px 16px}
 header nav{display:none}
 .hire{margin-left:auto;font-size:13.5px;padding:11px 16px;min-height:44px;display:inline-flex;align-items:center}
 .hero{padding-top:20px;padding-bottom:40px}
-.meta{font-size:11px;letter-spacing:.04em;gap:6px 16px;padding-bottom:14px}
-.kicker{font-size:11px;letter-spacing:.1em;margin:20px 0 12px;line-height:1.7}
+.kicker{font-size:11px;letter-spacing:.1em;margin:4px 0 12px;line-height:1.7}
 h1{font-size:clamp(38px,10.5vw,48px);line-height:1.08}
 .lede{font-size:17px;line-height:1.65;max-width:100%}
 .hero-grid{gap:24px;margin-top:24px}
@@ -345,4 +338,18 @@ html.gsap-on .reveal{opacity:1;transform:none;transition:none}
 @media(prefers-reduced-motion:reduce){
 .marquee-track{animation:none}
 .rows article::after{transition:none}
+}
+
+/* === Circular hero photo 2026-12-26 (owner request) === */
+.hero figure{max-width:360px;width:100%;justify-self:center;text-align:center}
+.photo-wrap{position:relative;display:block;width:min(340px,78vw);margin:0 auto;will-change:transform;transform-style:preserve-3d}
+.photo-wrap::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px dashed rgba(201,214,107,.4);transform:translate(14px,14px);pointer-events:none}
+.photo-wrap::after{content:"";position:absolute;inset:6% -4% -10% 10%;border-radius:50%;background:radial-gradient(circle,rgba(201,214,107,.16) 0%,transparent 68%);filter:blur(6px);z-index:-1;pointer-events:none}
+.hero figure img{width:100%;height:auto;aspect-ratio:1/1;max-height:none;object-fit:cover;object-position:center 26%;border-radius:50%;border:1px solid rgba(244,243,236,.22);box-shadow:0 34px 64px rgba(0,0,0,.58),0 14px 28px rgba(0,0,0,.45),0 0 0 10px rgba(201,214,107,.07)}
+.hero figcaption{max-width:300px;margin:26px auto 0;text-align:center}
+@media(max-width:680px){
+.hero figure{max-width:100%;justify-self:center}
+.photo-wrap{width:min(260px,72vw)}
+.photo-wrap::before{inset:-12px;transform:translate(10px,10px)}
+.hero figcaption{margin-top:22px}
 }

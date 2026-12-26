@@ -58,7 +58,6 @@
   var heroWords = splitWords(document.querySelector('.hero-main h1'));
   var tl = gsap.timeline({ defaults: { ease: 'back.out(1.7)' } });
   tl.from('header', { y: -24, opacity: 0, duration: 0.6, ease: 'power3.out' })
-    .from('.meta span', { y: 14, opacity: 0, duration: 0.5, stagger: 0.09, ease: 'power3.out' }, '-=0.3')
     .from('.kicker', { x: -34, opacity: 0, duration: 0.55 }, '-=0.25')
     .from(heroWords, {
       yPercent: 115, rotation: 5, opacity: 0,
@@ -77,15 +76,34 @@
   gsap.to('.hero-orb', { y: 26, x: -18, scale: 1.08, duration: 5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
   gsap.to('.hero-ring', { rotation: 360, duration: 46, repeat: -1, ease: 'none' });
   gsap.to('.hero figure', {
-    y: desktop ? -42 : -18, ease: 'none',
+    y: desktop ? -24 : -12, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
   });
   gsap.to('.hero-orb', {
     yPercent: 55, ease: 'none',
     scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
   });
-  /* Availability dot pulse. */
-  gsap.to('.avail i', { scale: 1.55, opacity: 0.55, duration: 0.9, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+
+  /* Circular photo: gentle idle float, 3D tilt follows mouse on desktop. */
+  var photo = document.querySelector('.photo-wrap');
+  if (photo) {
+    gsap.set(photo, { transformPerspective: 900 });
+    gsap.to(photo, { y: -10, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut', delay: 1.2 });
+    if (desktop && finePointer) {
+      var tiltX = gsap.quickTo(photo, 'rotationX', { duration: 0.5, ease: 'power3.out' });
+      var tiltY = gsap.quickTo(photo, 'rotationY', { duration: 0.5, ease: 'power3.out' });
+      photo.addEventListener('mousemove', function (e) {
+        var r = photo.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        tiltY(px * 16);
+        tiltX(-py * 14);
+      });
+      photo.addEventListener('mouseleave', function () {
+        gsap.to(photo, { rotationX: 0, rotationY: 0, duration: 0.9, ease: 'elastic.out(1, 0.45)' });
+      });
+    }
+  }
 
   /* ---------- Section headings ---------- */
   document.querySelectorAll('.shead').forEach(function (head) {
